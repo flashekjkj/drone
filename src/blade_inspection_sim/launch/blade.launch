@@ -1,0 +1,18 @@
+<launch>
+  <arg name="size" default="preview" doc="preview: 1:20; full: original size"/>
+  <arg name="variant" default="healthy" doc="healthy, notch, dent, bulge, bend, twist"/>
+  <arg name="gui" default="true"/><arg name="rviz" default="false"/>
+  <arg name="sensor_x" default="$(eval 12 if arg('size') == 'full' else 5)"/>
+  <arg name="sensor_y" default="0"/>
+  <arg name="sensor_z" default="$(eval 60 if arg('size') == 'full' else 3.4)"/>
+  <arg name="sensor_yaw" default="0"/><arg name="downsample" default="10"/>
+  <include file="$(find blade_inspection_sim)/launch/scene.launch">
+    <arg name="world" value="$(find blade_inspection_sim)/worlds/blade_$(arg size).world"/>
+    <arg name="gui" value="$(arg gui)"/><arg name="rviz" value="$(arg rviz)"/>
+    <arg name="sensor_x" value="$(arg sensor_x)"/><arg name="sensor_y" value="$(arg sensor_y)"/>
+    <arg name="sensor_z" value="$(arg sensor_z)"/><arg name="sensor_yaw" value="$(arg sensor_yaw)"/>
+    <arg name="downsample" value="$(arg downsample)"/>
+  </include>
+  <param name="/blade_inspection/size" value="$(arg size)"/>
+  <node name="initial_blade" pkg="blade_inspection_sim" type="switch_blade.py" args="$(arg variant) --size $(arg size)" output="screen"/>
+</launch>

@@ -1,0 +1,75 @@
+{
+  "length_m": 117.001,
+  "preview_scale": 0.05,
+  "original_watertight": true,
+  "variants": {
+    "healthy": {
+      "triangles": 340900,
+      "watertight": true,
+      "volume_m3": 1493.2890542114517,
+      "parameters": {}
+    },
+    "bend": {
+      "triangles": 340900,
+      "watertight": true,
+      "volume_m3": 1493.2667467985284,
+      "parameters": {
+        "tip_displacement_m": 12,
+        "preview_tip_displacement_m": 0.6,
+        "formula": "dx=12*(z/L)^2; prescribed geometry, not FEM"
+      }
+    },
+    "twist": {
+      "triangles": 340900,
+      "watertight": true,
+      "volume_m3": 1493.2900439811922,
+      "parameters": {
+        "tip_additional_twist_deg": 35,
+        "axis": "sectional bounding-box centerline; z-dependent twist"
+      }
+    },
+    "dent": {
+      "triangles": 340900,
+      "watertight": true,
+      "volume_m3": 1488.6805585395425,
+      "parameters": {
+        "center_z_m": 60.0,
+        "center_y_m": 0.6858763828125001,
+        "radius_z_m": 8,
+        "radius_y_m": 1.5,
+        "requested_displacement_m": -0.35,
+        "actual_max_displacement_m": 0.35,
+        "preview_max_displacement_m": 0.017499999999999998,
+        "direction": "smooth +X surface displacement"
+      }
+    },
+    "bulge": {
+      "triangles": 340900,
+      "watertight": true,
+      "volume_m3": 1509.0896108008553,
+      "parameters": {
+        "center_z_m": 60.0,
+        "center_y_m": 0.6858763828125001,
+        "radius_z_m": 8,
+        "radius_y_m": 1.5,
+        "requested_displacement_m": 1.2,
+        "actual_max_displacement_m": 1.2,
+        "preview_max_displacement_m": 0.06,
+        "direction": "smooth +X surface displacement"
+      }
+    },
+    "notch": {
+      "triangles": 30254,
+      "watertight": true,
+      "volume_m3": 1485.752056320085,
+      "parameters": {
+        "center_z_m": 60,
+        "span_length_m": 8,
+        "cutter_inner_y_m": 2.2464137500000003,
+        "nominal_chord_cut_m": 0.8,
+        "removed_volume_m3": 7.536997891366582,
+        "method": "closed-solid Boolean difference, not point deletion"
+      }
+    }
+  }
+}

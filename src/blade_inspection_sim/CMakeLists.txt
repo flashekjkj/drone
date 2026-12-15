@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 2.8.3)
+project(blade_inspection_sim)
+find_package(catkin REQUIRED)
+find_package(PCL REQUIRED COMPONENTS common io filters features surface search)
+catkin_package()
+catkin_install_python(PROGRAMS scripts/cloud_tools.py scripts/switch_blade.py scripts/turbine_controller.py scripts/drone_controller.py scripts/drone_console.py scripts/blade_mapper.py scripts/segment_survey.py DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION})
+install(DIRECTORY launch worlds urdf rviz models DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION})
+
+include_directories(${PCL_INCLUDE_DIRS})
+add_definitions(${PCL_DEFINITIONS})
+add_executable(reconstruct_mesh src/reconstruct_mesh.cpp)
+target_link_libraries(reconstruct_mesh ${PCL_LIBRARIES})
+install(TARGETS reconstruct_mesh RUNTIME DESTINATION ${CATKIN_PACKAGE_BIN_DESTINATION})

@@ -1,0 +1,121 @@
+Panels:
+- Class: rviz/Displays
+  Help Height: 0
+  Name: Displays
+  Property Tree Widget:
+    Expanded: [/Global Options1, /PointCloud1]
+    Splitter Ratio: 0.365038574
+  Tree Height: 921
+- {Class: rviz/Selection, Name: Selection}
+- Class: rviz/Tool Properties
+  Expanded: [/2D Pose Estimate1, /2D Nav Goal1, /Publish Point1]
+  Name: Tool Properties
+  Splitter Ratio: 0.588679016
+- Class: rviz/Views
+  Expanded: [/Current View1]
+  Name: Views
+  Splitter Ratio: 0.5
+- {Class: rviz/Time, Experimental: false, Name: Time, SyncMode: 0, SyncSource: PointCloud}
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Alpha: 0.5
+    Cell Size: 1
+    Class: rviz/Grid
+    Color: 160; 160; 164
+    Enabled: true
+    Line Style: {Line Width: 0.0299999993, Value: Lines}
+    Name: Grid
+    Normal Cell Count: 0
+    Offset: {X: 0, Y: 0, Z: 0}
+    Plane: XY
+    Plane Cell Count: 10
+    Reference Frame: <Fixed Frame>
+    Value: true
+  - Alpha: 1
+    Autocompute Intensity Bounds: true
+    Autocompute Value Bounds: {Max Value: 47.4749603, Min Value: -0.355932951, Value: true}
+    Axis: Z
+    Channel Name: intensity
+    Class: rviz/PointCloud
+    Color: 255; 255; 255
+    Color Transformer: AxisColor
+    Decay Time: 0.2
+    Enabled: true
+    Invert Rainbow: false
+    Max Color: 255; 255; 255
+    Max Intensity: 4096
+    Min Color: 0; 0; 0
+    Min Intensity: 0
+    Name: Live scan
+    Position Transformer: XYZ
+    Queue Size: 10
+    Selectable: true
+    Size (Pixels): 3
+    Size (m): 0.0500000007
+    Style: Points
+    Topic: /scan
+    Unreliable: false
+    Use Fixed Frame: true
+    Use rainbow: true
+    Value: true
+  - Alpha: 1
+    Autocompute Intensity Bounds: true
+    Autocompute Value Bounds: {Max Value: 47.4749603, Min Value: -0.355932951, Value: true}
+    Axis: Z
+    Channel Name: intensity
+    Class: rviz/PointCloud
+    Color: 255; 255; 255
+    Color Transformer: AxisColor
+    Decay Time: 0
+    Enabled: true
+    Invert Rainbow: false
+    Max Color: 255; 255; 255
+    Max Intensity: 4096
+    Min Color: 0; 0; 0
+    Min Intensity: 0
+    Name: Fused inspected surfaces
+    Position Transformer: XYZ
+    Queue Size: 10
+    Selectable: true
+    Size (Pixels): 3
+    Size (m): 0.0500000007
+    Style: Points
+    Topic: /inspection/map
+    Unreliable: false
+    Use Fixed Frame: true
+    Use rainbow: true
+    Value: true
+  Enabled: true
+  Global Options: {Background Color: 0; 0; 0, Default Light: true, Fixed Frame: world,
+    Frame Rate: 30}
+  Name: root
+  Tools:
+  - {Class: rviz/Interact, Hide Inactive Objects: true}
+  - {Class: rviz/MoveCamera}
+  - {Class: rviz/Select}
+  - {Class: rviz/FocusCamera}
+  - {Class: rviz/Measure}
+  - {Class: rviz/SetInitialPose, Topic: /initialpose}
+  - {Class: rviz/SetGoal, Topic: /move_base_simple/goal}
+  - {Class: rviz/PublishPoint, Single click: true, Topic: /clicked_point}
+  Value: true
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 24
+      Enable Stereo Rendering: {Stereo Eye Separation: 0.0599999987, Stereo Focal Distance: 1,
+        Swap Stereo Eyes: false, Value: false}
+      Focal Point: {X: 0, Y: 0, Z: 15}
+      Focal Shape Fixed Size: true
+      Focal Shape Size: 0.0500000007
+      Invert Z Axis: false
+      Name: Current View
+      Near Clip Distance: 0.00999999978
+      Pitch: 0.25
+      Target Frame: <Fixed Frame>
+      Value: XYOrbit (rviz)
+      Yaw: 0.6
+    Saved: null
+Window Geometry: {Height: 800, Hide Left Dock: false, Hide Right Dock: false, Width: 1200,
+  X: 100, Y: 100}

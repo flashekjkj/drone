@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<launch>
+  <arg default="true" name="gui" /><arg default="true" name="rviz" /><arg default="10" name="downsample" /><arg default="0.1" doc="0.1 compact; 1.0 original size" name="scale" /><arg default="$(eval 150*float(arg('scale')))" name="sensor_z" /><arg default="$(eval max(2,8*float(arg('scale'))))" name="sensor_x" /><arg default="$(eval find('blade_inspection_sim')+'/rviz/'+{0.1:'turbine_compact.rviz',1.0:'turbine.rviz'}[float(arg('scale'))])" name="rviz_file" /><arg default="$(eval find('blade_inspection_sim')+'/worlds/'+{0.1:'turbine_compact.world',1.0:'turbine.world'}[float(arg('scale'))])" name="world_file" /><arg default="true" name="lightweight" />
+<param name="/turbine/scale" type="double" value="$(arg scale)" />
+  <arg default="healthy" name="blade1" /><arg default="healthy" name="blade2" /><arg default="healthy" name="blade3" />
+  <env name="GAZEBO_MODEL_PATH" value="$(find blade_inspection_sim)/models:$(optenv GAZEBO_MODEL_PATH)" />
+  <include file="$(find gazebo_ros)/launch/empty_world.launch"><arg name="world_name" value="$(arg world_file)" /><arg name="gui" value="$(arg gui)" /><arg name="paused" value="false" /></include>
+  <param command="$(find xacro)/xacro $(find blade_inspection_sim)/urdf/drone_mid70.xacro downsample:=$(arg downsample)" name="drone_description" />
+  <node args="-urdf -model inspection_drone -param drone_description -x $(arg sensor_x) -z $(arg sensor_z) -Y 3.14159265359" name="spawn_drone" pkg="gazebo_ros" type="spawn_model" />
+  <param name="/turbine/rpm" value="1.0" />
+  <node name="turbine_controller" output="screen" pkg="blade_inspection_sim" type="turbine_controller.py"><param name="lightweight" value="$(arg lightweight)" /><param name="blade1" value="$(arg blade1)" /><param name="blade2" value="$(arg blade2)" /><param name="blade3" value="$(arg blade3)" /></node>
+  <node name="drone_controller" output="screen" pkg="blade_inspection_sim" type="drone_controller.py" />
+  <node name="blade_mapper" output="screen" pkg="blade_inspection_sim" type="blade_mapper.py"><param name="voxel" type="double" value="$(eval max(0.01,0.05*float(arg('scale'))))" /></node>
+  <node args="-d $(arg rviz_file)" if="$(arg rviz)" name="turbine_rviz" pkg="rviz" type="rviz" />
+<param name="/inspection/capture_enabled" type="bool" value="false" /><param name="/inspection/scanning" type="bool" value="false" /><param name="/inspection/target_blade" type="int" value="1" /></launch>

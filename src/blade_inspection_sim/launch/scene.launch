@@ -1,0 +1,12 @@
+<launch>
+  <arg name="world"/><arg name="gui" default="true"/><arg name="rviz" default="false"/>
+  <arg name="sensor_x" default="5"/><arg name="sensor_y" default="0"/><arg name="sensor_z" default="3.4"/>
+  <arg name="sensor_yaw" default="0"/><arg name="downsample" default="10"/>
+  <env name="GAZEBO_MODEL_PATH" value="$(find blade_inspection_sim)/models:$(optenv GAZEBO_MODEL_PATH)"/>
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name" value="$(arg world)"/><arg name="gui" value="$(arg gui)"/><arg name="paused" value="false"/>
+  </include>
+  <param name="sensor_description" command="$(find xacro)/xacro '$(find blade_inspection_sim)/urdf/mid70.xacro' downsample:=$(arg downsample)"/>
+  <node name="spawn_mid70" pkg="gazebo_ros" type="spawn_model" args="-urdf -model livox_lidar -param sensor_description -x $(arg sensor_x) -y $(arg sensor_y) -z $(arg sensor_z) -Y $(arg sensor_yaw)"/>
+  <include if="$(arg rviz)" file="$(find blade_inspection_sim)/launch/view.launch"/>
+</launch>

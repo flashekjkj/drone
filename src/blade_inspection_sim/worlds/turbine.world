@@ -1,0 +1,8 @@
+<sdf version="1.6"><world name="default"><gravity>0 0 0</gravity><physics type="ode"><max_step_size>0.01</max_step_size><real_time_update_rate>100</real_time_update_rate></physics>
+<light name="sun" type="directional"><pose>0 0 300 0 0 0</pose><diffuse>1 1 1 1</diffuse><direction>-0.5 0.2 -1</direction></light>
+<scene><ambient>0.6 0.6 0.6 1</ambient><background>0.18 0.23 0.3 1</background><shadows>false</shadows></scene>
+<gui><camera name="user_camera"><pose>280 -300 240 0 0.2 2.32</pose></camera></gui>
+<model name="tower"><static>true</static><pose>-12 0 75 0 0 0</pose><link name="tower"><visual name="v"><geometry><cylinder><radius>4</radius><length>150</length></cylinder></geometry></visual><collision name="c"><geometry><cylinder><radius>4</radius><length>150</length></cylinder></geometry></collision></link></model>
+<model name="nacelle"><static>true</static><pose>-8 0 150 0 0 0</pose><link name="body"><visual name="v"><geometry><box><size>16 9 9</size></box></geometry></visual><collision name="c"><geometry><box><size>16 9 9</size></box></geometry></collision></link></model>
+<model name="hub"><static>true</static><pose>0 0 150 0 1.5707963 0</pose><link name="hub"><visual name="v"><geometry><cylinder><radius>3</radius><length>4</length></cylinder></geometry></visual><collision name="c"><geometry><cylinder><radius>3</radius><length>4</length></cylinder></geometry></collision></link></model>
+</world></sdf>

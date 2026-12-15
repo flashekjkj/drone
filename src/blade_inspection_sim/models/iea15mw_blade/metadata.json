@@ -1,0 +1,9 @@
+{
+  "source": "https://github.com/IEAWindSystems/IEA-15-240-RWT",
+  "length_m": 117.001,
+  "triangles": 21730,
+  "preview_scale": 0.05,
+  "bend": "prescribed x displacement = 2*(z/117.001)^2 metres",
+  "twist": "prescribed rotation about z = 5*(z/117.001)^2 degrees",
+  "warning": "geometric synthetic examples, not physical damage models; preview uses reduced point sampling"
+}

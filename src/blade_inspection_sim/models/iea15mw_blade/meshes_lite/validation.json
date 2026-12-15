@@ -1,0 +1,44 @@
+{
+  "healthy": {
+    "before_triangles": 340900,
+    "after_triangles": 824,
+    "relative_volume_difference": 0.0005277140091772825,
+    "full_size_simplification_tolerance_m": 0.02,
+    "compact_tolerance_m": 0.002
+  },
+  "notch": {
+    "before_triangles": 30254,
+    "after_triangles": 874,
+    "relative_volume_difference": 0.0004653673049181961,
+    "full_size_simplification_tolerance_m": 0.02,
+    "compact_tolerance_m": 0.002
+  },
+  "dent": {
+    "before_triangles": 340900,
+    "after_triangles": 1002,
+    "relative_volume_difference": 0.0006942557344800093,
+    "full_size_simplification_tolerance_m": 0.02,
+    "compact_tolerance_m": 0.002
+  },
+  "bulge": {
+    "before_triangles": 340900,
+    "after_triangles": 1334,
+    "relative_volume_difference": 0.0006161119061417475,
+    "full_size_simplification_tolerance_m": 0.02,
+    "compact_tolerance_m": 0.002
+  },
+  "bend": {
+    "before_triangles": 340900,
+    "after_triangles": 3258,
+    "relative_volume_difference": 0.0003373565388354871,
+    "full_size_simplification_tolerance_m": 0.02,
+    "compact_tolerance_m": 0.002
+  },
+  "twist": {
+    "before_triangles": 340900,
+    "after_triangles": 3204,
+    "relative_volume_difference": 0.0003376583930695398,
+    "full_size_simplification_tolerance_m": 0.02,
+    "compact_tolerance_m": 0.002
+  }
+}

@@ -1,0 +1,2 @@
+<launch><arg name="gui" default="true"/><arg name="rviz" default="false"/><arg name="downsample" default="10"/>
+<include file="$(find blade_inspection_sim)/launch/scene.launch"><arg name="world" value="$(find blade_inspection_sim)/worlds/local.world"/><arg name="gui" value="$(arg gui)"/><arg name="rviz" value="$(arg rviz)"/><arg name="sensor_x" value="0"/><arg name="sensor_z" value="0"/><arg name="downsample" value="$(arg downsample)"/></include></launch>

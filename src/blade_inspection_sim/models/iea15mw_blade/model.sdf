@@ -1,0 +1,1 @@
+<sdf version="1.6"><model name="iea15mw_blade"><static>true</static><link name="blade"><visual name="visual"><geometry><mesh><uri>model://iea15mw_blade/meshes/healthy.stl</uri></mesh></geometry></visual><collision name="collision"><geometry><mesh><uri>model://iea15mw_blade/meshes/healthy.stl</uri></mesh></geometry></collision></link></model></sdf>

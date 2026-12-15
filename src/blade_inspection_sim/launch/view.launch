@@ -1,0 +1,1 @@
+<launch><node name="blade_rviz" pkg="rviz" type="rviz" args="-d $(find blade_inspection_sim)/rviz/blade_live.rviz" output="screen"/></launch>
