@@ -20,9 +20,9 @@ try:
  with open(directory+'/flight_plan.json') as f:plan=json.load(f)
  assert meta['counts'][0]>100 and meta['counts'][1:]==[0,0]
  phases=[w['phase'] for w in plan['waypoints']]
- assert plan['scan_views_deg']==[0,120,240] and phases[-1]=='back_center'
+ assert plan['scan_views_deg']==[0,90,180,270] and phases[-1]=='back_center'
  order=[]
- for phase,degrees,descending in [('front_up',0,False),('left_rear_down',120,True),('right_rear_up',240,False)]:
+ for phase,degrees,descending in [('front_up',0,False),('left_down',90,True),('back_up',180,False),('right_down',270,True)]:
   stations=[w for w in plan['waypoints'] if w['phase']==phase]
   assert len(stations)>=3
   heights=[w['z_m'] for w in stations]
@@ -35,7 +35,7 @@ try:
    assert abs((w['yaw_rad']-desired+math.pi)%(2*math.pi)-math.pi)<.1
   order.append(phases.index(phase))
  assert order==sorted(order)
- print('THREE_VIEW_120_DEG_ROUNDTRIP_AND_AUTOSAVE_OK '+directory+' counts='+str(meta['counts']))
+ print('FOUR_VIEW_90_DEG_ROUNDTRIP_AND_AUTOSAVE_OK '+directory+' counts='+str(meta['counts']))
 finally:
  p.send_signal(signal.SIGINT)
  for i in range(35):

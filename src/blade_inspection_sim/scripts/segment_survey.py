@@ -9,7 +9,7 @@ from std_srvs.srv import Trigger
 def main():
     rospy.init_node('upper_blade_survey',anonymous=True)
     scale=float(rospy.get_param('/turbine/scale',.1));length=117.001*scale;hub=150*scale;root=hub+3*scale
-    ap=argparse.ArgumentParser(description='Upper blade: front up, left-rear down, right-rear up; azimuths 0/120/240 degrees; finish behind hub.')
+    ap=argparse.ArgumentParser(description='Upper blade: front up, left down, back up, right down; azimuths 0/90/180/270 degrees; finish behind hub.')
     ap.add_argument('--distance',type=float,default=max(2,8*scale));ap.add_argument('--step',type=float,default=max(1.2,6*scale));ap.add_argument('--dwell',type=float,default=3)
     ap.add_argument('--no-save',action='store_true');a=ap.parse_args(rospy.myargv()[1:])
     if not(max(.5,5*scale)<=a.distance<=max(5,20*scale) and a.step>0 and a.dwell>=1):ap.error('Invalid distance, step or dwell')
@@ -53,20 +53,21 @@ def main():
         if state['pose'] is None:raise RuntimeError('No drone pose')
         top=min(280*scale,root+length+max(1,10*scale))
         # Reposition safely if a previous run left the scanner behind the rotor.
-        if state['pose'].position.x<0:
-            reach(state['pose'].position.x,top,0,'positioning');reach(a.distance,top,math.pi,'positioning')
+        if state['pose'].position.x<0 or abs(state['pose'].position.y)>.1:
+            reach(state['pose'].position.x,top,0,'positioning',y=state['pose'].position.y)
+            reach(a.distance,top,math.pi,'positioning')
         reach(a.distance,hub,math.pi,'front_center')
         spans=[];z=6*scale
         while z<length:spans.append(z);z+=a.step
         spans.append(length)
-        for side,values,degrees,phase in [('front',spans,0,'front_up'),('left_rear',list(reversed(spans)),120,'left_rear_down'),('right_rear',spans,240,'right_rear_up')]:
-            if side=='left_rear':
-                orbit(0,top,'tip_transfer')
-                for azimuth in [30,60,90,120]:orbit(azimuth,top,'tip_transfer')
-            elif side=='right_rear':
-                # At the bottom, follow a rear arc rather than cutting across
-                # the blade/rotor axis. All waypoints remain behind the rotor.
-                for azimuth in [150,180,210,240]:orbit(azimuth,root+spans[0],'bottom_transfer')
+        views=[('front',spans,0,'front_up'),('left',list(reversed(spans)),90,'left_down'),('back',spans,180,'back_up'),('right',list(reversed(spans)),270,'right_down')]
+        for index,(side,values,degrees,phase) in enumerate(views):
+            if index:
+                transfer_z=top if index%2 else root+spans[0]
+                transfer_phase='tip_transfer' if index%2 else 'bottom_transfer'
+                previous=views[index-1][2]
+                if index%2:orbit(previous,transfer_z,transfer_phase)
+                for azimuth in range(previous+30,degrees+1,30):orbit(azimuth,transfer_z,transfer_phase)
             for span in values:
                 orbit(degrees,root+span,phase)
                 rospy.sleep(.6);capture(True);rospy.sleep(a.dwell);capture(False)
@@ -74,13 +75,14 @@ def main():
         # The full-size nacelle extends rearward to x=-16m. Move farther
         # behind it before descending to hub height; compact default stays -2m.
         back_center=max(a.distance,20*scale)
-        orbit(240,top,'return_transfer')
-        for azimuth in [210,180]:orbit(azimuth,top,'return_transfer')
-        if back_center>a.distance:reach(-back_center,top,0,'rear_clearance')
+        # The lowest scan station is above the simplified nacelle; return
+        # around the rear arc at this height before descending behind it.
+        for azimuth in [240,210,180]:orbit(azimuth,root+spans[0],'return_transfer')
+        if back_center>a.distance:reach(-back_center,root+spans[0],0,'rear_clearance')
         reach(-back_center,hub,0,'back_center')
         if not a.no_save:
             saved=call('/blade_mapper/save').message
-            with open(os.path.join(saved,'flight_plan.json'),'w') as f:json.dump({'target_blade':1,'rotor_pose':'inverted_Y_one_up_two_down','scan_views_deg':[0,120,240],'view_convention':'azimuth about world +Z from +X towards +Y; left-rear=+Y','distance_m':a.distance,'step_m':a.step,'dwell_s':a.dwell,'scale':scale,'waypoints':trajectory},f,indent=2)
+            with open(os.path.join(saved,'flight_plan.json'),'w') as f:json.dump({'target_blade':1,'rotor_pose':'inverted_Y_one_up_two_down','scan_views_deg':[0,90,180,270],'view_convention':'azimuth about world +Z from +X towards +Y; front=+X, left=+Y, back=-X, right=-Y','distance_m':a.distance,'step_m':a.step,'dwell_s':a.dwell,'scale':scale,'waypoints':trajectory},f,indent=2)
             rospy.set_param('/inspection/last_saved_dir',saved)
             print('SAVED '+saved)
         complete=True;print('SCAN_COMPLETE: behind hub, upper blade 1 only')

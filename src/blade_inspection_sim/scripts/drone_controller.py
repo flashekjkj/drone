@@ -17,13 +17,16 @@ def main():
         if state.success:break
         rospy.sleep(.2)
     pos=np.array([state.pose.position.x,state.pose.position.y,state.pose.position.z]);yaw=math.pi;pitch=0.;vel=np.zeros(3)
-    shared={'cmd':Twist(),'last':rospy.Time(0),'goal':None};lock=threading.Lock()
+    shared={'cmd':Twist(),'last':rospy.Time(0),'goal':None,'rotating':True};lock=threading.Lock()
     def command(m):
         with lock:shared.update(cmd=m,last=rospy.Time.now(),goal=None)
     def goal(m):
         if m.header.frame_id!='world':rospy.logwarn('Goal must be in world frame');return
         with lock:shared['goal']=m.pose
+    def rotating(m):
+        with lock:shared['rotating']=m.data
     rospy.Subscriber('/drone/cmd_vel',Twist,command);rospy.Subscriber('/drone/goal',PoseStamped,goal)
+    rospy.Subscriber('/turbine/rotating',Bool,rotating)
     def emergency(req):
         with lock:shared.update(cmd=Twist(),last=rospy.Time(0),goal=None)
         vel[:]=0
@@ -33,7 +36,7 @@ def main():
     rate=rospy.Rate(30);last=rospy.Time.now()
     while not rospy.is_shutdown():
         now=rospy.Time.now();dt=max(0,min((now-last).to_sec(),.1));last=now
-        with lock:c=shared['cmd'];g=shared['goal'];recent=(now-shared['last']).to_sec()<.35
+        with lock:c=shared['cmd'];g=shared['goal'];recent=(now-shared['last']).to_sec()<.35;rotor_rotating=shared['rotating']
         desired=np.zeros(3);turning=False
         if g is not None:
             target=np.array([g.position.x,g.position.y,g.position.z]);delta=target-pos;dist=np.linalg.norm(delta)
@@ -49,8 +52,11 @@ def main():
             yaw+=max(-.2,min(.2,c.angular.z))*dt;pitch=max(-.6,min(.6,pitch+c.angular.y*dt))
         vel+=np.clip(desired-vel,-.8*math.sqrt(scale)*dt,.8*math.sqrt(scale)*dt);previous=pos.copy();pos+=vel*dt
         clamped=np.clip(pos,[-max(10,100*scale),-150*scale,max(.5,5*scale)],[max(10,100*scale),150*scale,280*scale]);vel[clamped!=pos]=0;pos=clamped
-        # Crossing the rotor plane is permitted only outside the rotor disk.
-        if math.hypot(pos[1],pos[2]-150*scale)<123*scale and abs(pos[0])<5*scale:
+        # Permit side views of the stationary upper blade above the nacelle,
+        # while retaining a central exclusion slab elsewhere in the rotor disk.
+        # This is a simplified geometric corridor, not a collision checker.
+        side_corridor=not rotor_rotating and pos[2]>=(150+6)*scale and abs(pos[1])>=4*scale
+        if math.hypot(pos[1],pos[2]-150*scale)<123*scale and abs(pos[0])<5*scale and not side_corridor:
             pos[0]=5*scale if previous[0]>=0 else -5*scale;vel[0]=0
         s=ModelState();s.model_name='inspection_drone';s.reference_frame='world';s.pose.position.x,s.pose.position.y,s.pose.position.z=pos
         q=tf.transformations.quaternion_from_euler(0,pitch,yaw);s.pose.orientation.x,s.pose.orientation.y,s.pose.orientation.z,s.pose.orientation.w=q
